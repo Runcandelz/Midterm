@@ -1,0 +1,76 @@
+<div class="container">
+  <h1 class="main-title">Angular Pipes Demonstration</h1>
+
+  <!-- Date Pipe -->
+  <h2 class="pipe-title">Date Pipe</h2>
+  <div>
+     Today's date :- {{presentDate | date}}
+  </div>
+
+  <!-- Parameters in Date -->
+  <h2 class="pipe-title">Date Pipe Parameters</h2>
+  <div>
+    This is a short date :- {{presentDate | date: 'shortDate' }} <br/>
+    This line shows the full date :- {{presentDate | date: 'fullDate' }} <br/>
+    This will show a formatted date:- {{presentDate | date:'M/dd/yyyy'}} <br/>
+    This indicates the hours and minutes:- {{presentDate | date:'h:mm'}} <br/>
+    Max Quiambao
+  </div>
+
+  <!-- Chained Pipes -->
+  <h2 class="pipe-title">Chained Pipes</h2>
+  <div>
+    Date with uppercase : - {{presentDate | date:'fullDate' | uppercase}}  <br/>
+    Date with lowercase : {{presentDate | date:'medium' | lowercase}} <br/>
+  </div>
+
+  <!-- Async Pipes -->
+  <h2 class="pipe-title">Async Pipe</h2>
+  <div>
+     Seconds changing in Time: {{ time$ | async | date:'mediumTime' }}
+  </div>
+
+  <!-- Currency Pipes -->
+  <h2 class="pipe-title">Currency Pipe</h2>
+  <div>
+    <p> {{ price | currency: '':true}}</p>
+    <p> {{ price | currency: 'INR'}}</p>
+  </div>
+
+  <!-- Slice Pipes -->
+  <h2 class="pipe-title">Slice Pipe</h2>
+  <div>
+    <h3>Start index:- {{Fruits | slice:2}}</h3>
+    <h4>Start and end index:- {{Fruits | slice:1:4}}</h4>
+    <h5>Negative index:- {{Fruits | slice: -2}}</h5>
+    <h6>Negative start and end index:- {{Fruits | slice: -4:-2}}</h6>
+  </div>
+
+  <!-- Decimal Pipe -->
+  <h2 class="pipe-title">Decimal Pipe</h2>
+  <div style="text-align:left">
+    <p> {{decimalNum1 | number }}</p>
+    <p> {{decimalNum2 | number }}</p>
+  </div>
+
+  <!-- JSON Pipe -->
+  <h2 class="pipe-title">JSON Pipe</h2>
+  <pre>
+    JSON value : {{ student | json }}
+  </pre>
+
+<!-- Percent Pipe -->
+<h2 class="pipe-title">Percent Pipe</h2>
+<div class="pipe-card">
+  <p><strong>Raw decimal value:</strong> {{ myPercent }}</p>
+  <p><strong>Default Percent Pipe:</strong> {{ myPercent | percent }}</p>
+  <p><strong>Percent with 1 decimal place:</strong> {{ myPercent | percent:'1.1-1' }}</p>
+  <p><strong>Percent with 2 decimals:</strong> {{ myPercent | percent:'1.2-2' }}</p>
+</div>
+
+<!-- TitleCase Pipe -->
+<h2 class="pipe-title">TitleCase Pipe</h2>
+<div class="pipe-card">
+  <p><strong>Original Text:</strong> <span class="original-text">{{ myText }}</span></p>
+  <p><strong>TitleCase Transformed:</strong> <span class="titlecase-text">{{ myText | titlecase }}</span></p>
+</div>
